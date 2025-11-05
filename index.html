@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OKLCH Lightness Scale Generator</title>
+  <meta name="description" content="Generate through-color lightness scales using OKLCH with gamut-aware chroma, optional Display-P3, and export to CSS/JSON.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0a0a0a">
+</head>
+<body>
+  <header class="site-header">
+    <h1>OKLCH Lightness Scale</h1>
+    <p class="tagline">Sweep L from 0.06 → 0.96 while preserving hue and adapting chroma to fit gamut.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <form id="controls-form" class="controls-form" autocomplete="off">
+        <label>
+          Base color (hex)
+          <input id="base-hex" type="text" inputmode="text" pattern="#?[0-9a-fA-F]{6}" placeholder="#7c3aed" value="#7c3aed" aria-label="Base hex color">
+        </label>
+        <label>
+          Steps
+          <input id="steps" type="number" min="2" max="31" value="11" aria-label="Number of steps">
+        </label>
+        <label class="checkbox">
+          <input id="toggle-css-vars" type="checkbox"> Show CSS variables with hex fallbacks
+        </label>
+        <label class="checkbox">
+          <input id="toggle-p3" type="checkbox"> Try Display-P3 variant when supported
+        </label>
+        <div class="buttons">
+          <button id="generate" type="submit">Generate</button>
+          <button id="export-json" type="button">Export JSON</button>
+          <button id="export-css" type="button">Export CSS</button>
+        </div>
+      </form>
+      <div id="support-info" class="support-info" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <div id="tiles" class="tiles" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <details id="css-preview-details" class="css-preview" open>
+        <summary>CSS preview</summary>
+        <pre><code id="css-preview-code" class="code"></code></pre>
+      </details>
+      <details id="json-preview-details" class="json-preview">
+        <summary>JSON tokens preview</summary>
+        <pre><code id="json-preview-code" class="code"></code></pre>
+      </details>
+    </section>
+  </main>
+
+  <!-- Culori (color library) via CDN -->
+  <script src="https://unpkg.com/culori@3.3.0/dist/culori.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
